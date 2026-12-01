@@ -1,27 +1,19 @@
-# Youtube
+# 🎂 MCC Birthday Club — MAHIYA CAFE & CANTEEN
+*घर से दूर, घर का खाना*
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.5.
+**APK download (always the latest):**
+https://github.com/nishantnion/youtube/releases/download/latest/MCC-Birthday-Club.apk
 
-## Development server
+## How it works
+1. **Google setup (once)**: in the app, open Setup → *Code copy karo* → *Google Script kholo* → paste → choose `setup` → ▶ Run → Allow.
+   This creates the customer **Google Form**, the **Customers** sheet and the **MCC Customer Birthdays** calendar in mcc.mahiya@gmail.com.
+2. Paste the form link from the email into the app, then tap **WhatsApp group mein form bhejo**.
+3. Every form entry → saved to the sheet + yearly 🎂 event in the calendar (automatic).
+4. Every morning (default 9 AM) the app notifies you; tap **Wish bhejo** / **Group mein** to send on WhatsApp.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Folders
+- `android/`: Android app (Java + WebView UI in `app/src/main/assets/www`). Reads birthdays from the phone's synced Google Calendar.
+- `apps-script/Code.gs`: Google Apps Script (form, sheet, calendar, daily email backup).
+- `.github/workflows/build-apk.yml`: builds and publishes the APK on every push.
 
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+> Note: WhatsApp does not allow any app to post into a group by itself. The app prepares the message and opens WhatsApp; you press Send.

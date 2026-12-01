@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MCC Birthday Club</title>
+<style>
+:root{--forest:#123B25;--forest2:#0b2617;--cream:#F8F3DF;--gold:#C5A052;--goldL:#E2C98A;--goldD:#9C7C36;--ink:#123B25;--mut:#58705f;--wa:#1f7a46}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+body{padding-bottom:84px}
+header{background:radial-gradient(600px 220px at 20% -40%,rgba(197,160,82,.35),transparent 60%),linear-gradient(160deg,#164a2f,#123B25 55%,#0b2617);color:var(--cream);padding:18px 18px 26px;border-radius:0 0 28px 28px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 2px var(--gold)}
+.brand h1{margin:0;font:700 21px/1.1 Georgia,"Times New Roman",serif}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--goldL)}
+.hero{margin-top:18px}
+.hero .big{font:700 34px/1.1 Georgia,serif;color:var(--goldL)}
+.hero .sub{color:#e8e2cb;font-size:14px}
+main{padding:14px 14px 0;max-width:640px;margin:0 auto}
+.card{background:#fff;border:1px solid rgba(197,160,82,.45);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 8px 24px -16px rgba(18,59,37,.5)}
+.card h2{margin:0 0 6px;font:700 19px/1.2 Georgia,serif}
+.card h3{margin:0;font-size:18px}
+.muted{color:var(--mut);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,.btn{appearance:none;border:0;border-radius:14px;min-height:48px;padding:0 16px;font:600 15px system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.b-wa{background:var(--wa);color:#fff;flex:1}
+.b-forest{background:var(--forest);color:var(--cream);flex:1}
+.b-gold{background:linear-gradient(135deg,var(--goldL),var(--gold) 55%,var(--goldD));color:var(--forest2);width:100%}
+.b-ghost{background:#fff;color:var(--forest);border:1.5px solid rgba(18,59,37,.2)}
+button:active{transform:scale(.98)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:600;background:rgba(197,160,82,.2);color:var(--goldD)}
+.bday{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cake{font-size:30px}
+details summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:10px}
+pre{white-space:pre-wrap;font:14px/1.45 inherit;background:var(--cream);border-radius:12px;padding:10px;margin:8px 0 0}
+.tip{font-size:12.5px;color:var(--mut);margin-top:8px}
+.list .item{display:flex;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid rgba(18,59,37,.07)}
+.list .item:last-child{border:0}
+.list .when{font-size:13px;color:var(--mut);white-space:nowrap;text-align:right}
+input,select{width:100%;font:16px system-ui,sans-serif;border:1.5px solid rgba(18,59,37,.18);border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(197,160,82,.18)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+ol.steps{padding-left:22px;margin:8px 0}ol.steps li{margin:6px 0}
+.status{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;margin:8px 0;font-size:14px}
+.ok{background:#e6f4ea;color:#1b5e20}.bad{background:#fdecea;color:#8a1c1c}.warn{background:#fff4d6;color:#7a5a00}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--forest);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid rgba(197,160,82,.4);z-index:9}
+nav button{flex:1;flex-direction:column;gap:0;background:none;color:rgba(248,243,223,.7);font-size:11.5px;min-height:56px;border-radius:12px}
+nav button span{font-size:21px;line-height:1.2}
+nav button.on{color:var(--goldL);background:rgba(197,160,82,.14)}
+.empty{text-align:center;padding:26px 10px}
+.empty .cake{font-size:46px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--forest2);color:var(--cream);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:no-preference){.card{animation:up .35s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo.png" alt="MCC"><div><h1>MCC Birthday Club</h1><p>घर से दूर, घर का खाना</p></div></div>
+  <div class="hero"><div class="big" id="heroBig">…</div><div class="sub" id="heroSub"></div></div>
+</header>
+
+<main>
+  <!-- AAJ -->
+  <section id="tab-today">
+    <div id="setupNotice"></div>
+    <div id="todayList"></div>
+    <div id="tomorrowCard"></div>
+    <div class="card">
+      <h2>📤 Form ka link bhejo</h2>
+      <p class="muted" id="formLinkText">Customers ko link bhejiye — wo apna birthday khud bhar denge.</p>
+      <div class="row"><button class="b-gold" id="shareForm">WhatsApp group mein form bhejo</button></div>
+    </div>
+  </section>
+
+  <!-- AANE WALE -->
+  <section id="tab-upcoming" class="hidden">
+    <div class="card"><h2>📅 Agle 30 din</h2><div class="list" id="upcomingList"></div></div>
+  </section>
+
+  <!-- CUSTOMERS -->
+  <section id="tab-customers" class="hidden">
+    <div class="card">
+      <h2>👥 Sab customers <span class="pill" id="custCount">0</span></h2>
+      <input id="search" type="search" placeholder="Naam ya number se dhoondo…">
+      <div class="list" id="custList"></div>
+      <p class="tip">Customer hatana ya badalna ho: Google Sheet “MCC Birthday Club — Customers” mein row badlo/delete karo. Raat mein calendar aur ye list apne aap update ho jayegi.</p>
+    </div>
+  </section>
+
+  <!-- SETUP -->
+  <section id="tab-setup" class="hidden">
+    <div class="card">
+      <h2>✅ Status</h2>
+      <div id="statusBox"></div>
+      <button class="b-forest" id="askPerm" style="width:100%;margin-top:6px">Permission do (calendar + notification)</button>
+    </div>
+
+    <div class="card">
+      <h2>1️⃣ Google setup — sirf ek baar</h2>
+      <p class="muted">Isse customers ka form banega aur unke birthday mcc.mahiya@gmail.com ke calendar mein jayenge.</p>
+      <ol class="steps">
+        <li><b>Code copy karo</b> (neeche button).</li>
+        <li><b>Google Script kholo</b> — mcc.mahiya@gmail.com se login hona chahiye. Agar mobile view aaye to Chrome ⋮ → <b>Desktop site</b>.</li>
+        <li>Wahan likha hua sab hata kar code <b>paste</b> karo, 💾 save dabao.</li>
+        <li>Upar dropdown mein <b>setup</b> chuno → <b>▶ Run</b> → <b>Allow</b> (Advanced → Go to… → Allow).</li>
+        <li>1 minute mein email aayegi — usme <b>form ka link</b> hoga. Use neeche step 2 mein paste karo.</li>
+      </ol>
+      <div class="row"><button class="b-gold" id="copyCode">📋 Code copy karo</button></div>
+      <div class="row"><button class="b-forest" id="openScript">🌐 Google Script kholo</button></div>
+    </div>
+
+    <div class="card">
+      <h2>2️⃣ Form ka link</h2>
+      <label for="formLink">Email se mila link yahan paste karo</label>
+      <input id="formLink" type="url" inputmode="url" placeholder="https://forms.gle/…">
+      <div class="row"><button class="b-forest" id="saveLink">Save</button></div>
+    </div>
+
+    <div class="card">
+      <h2>⚙️ Settings</h2>
+      <label for="waPkg">Wish kis WhatsApp se jaaye?</label>
+      <select id="waPkg"><option value="com.whatsapp.w4b">WhatsApp Business</option><option value="com.whatsapp">WhatsApp</option></select>
+      <label for="hour">Roz notification kitne baje?</label>
+      <select id="hour"></select>
+      <div class="row"><button class="b-ghost" id="testNotif" style="flex:1">🔔 Test notification</button></div>
+      <p class="tip">Calendar se birthdays nahi dikh rahe? Google Calendar app → ☰ → Settings → mcc.mahiya@gmail.com → “MCC Customer Birthdays” → <b>Sync</b> on karo.</p>
+      <p class="tip" id="ver"></p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="today" class="on"><span>🎂</span>Aaj</button>
+  <button data-tab="upcoming"><span>📅</span>Aane wale</button>
+  <button data-tab="customers"><span>👥</span>Customers</button>
+  <button data-tab="setup"><span>⚙️</span>Setup</button>
+</nav>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const A = window.Android || null;      // null when previewed in a normal browser
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = {
+  get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
+};
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+/* Same wording as the Google script; rotates every year per customer. */
+const WISHES = {
+  private: {
+    en: [
+      "Dear {first},\n\nHappy Birthday from all of us at MCC! 🎂 May your year ahead be full of joy, good health and great food.\n\nWarm wishes,\nTeam MCC — MAHIYA CAFE & CANTEEN\nघर से दूर, घर का खाना ☕",
+      "Happy Birthday, {first}! 🎉\n\nThank you for being part of the MCC family. We hope today is as special as you are. ❤️\n\n— Team MCC, MAHIYA CAFE & CANTEEN\nघर से दूर, घर का खाना ☕",
+      "Many happy returns of the day, {first}! 🥳\n\nWishing you a year full of smiles, success and your favourite food. Come celebrate with us at MCC!\n\nWith love,\nTeam MCC ☕"
+    ],
+    hi: [
+      "प्रिय {first},\n\nMCC परिवार की ओर से जन्मदिन की ढेरों शुभकामनाएँ! 🎂 आने वाला साल आपके लिए खुशियाँ, अच्छी सेहत और स्वादिष्ट पल लेकर आए।\n\nटीम MCC — MAHIYA CAFE & CANTEEN\nघर से दूर, घर का खाना ☕",
+      "जन्मदिन मुबारक हो, {first}! 🎉\n\nMCC परिवार का हिस्सा बनने के लिए धन्यवाद। आपका दिन आपकी तरह ही खास हो। ❤️\n\n— टीम MCC ☕",
+      "जन्मदिन की हार्दिक बधाई, {first}! 🥳\n\nभगवान करे आपका हर दिन मीठा और हर पल खुशियों से भरा हो। 🍰\n\nप्यार सहित,\nटीम MCC — घर से दूर, घर का खाना ☕"
+    ]
+  },
+  group: {
+    en: [
+      "🎉🎂 Happy Birthday, @{name}!\n\nThe entire MCC family wishes you a wonderful birthday filled with happiness, love, success and delicious food!\n\nMay your special day be as amazing as you are. ❤️\n\nWarm wishes,\nTeam MCC\nMAHIYA CAFE & CANTEEN\nघर से दूर, घर का खाना ☕",
+      "🥳 Let's all wish @{name} a very Happy Birthday today!\n\nMay this year bring you good health, big smiles and many more plates of your favourite food. 🍰\n\nWith love,\nTeam MCC — MAHIYA CAFE & CANTEEN\nघर से दूर, घर का खाना ☕",
+      "🎂 Happy Birthday, @{name}! 🎈\n\nThank you for being part of the MCC family. Your table is always warm, and today it's a little more special.\n\nHave a beautiful day!\nTeam MCC\nघर से दूर, घर का खाना ☕"
+    ],
+    hi: [
+      "🎉🎂 जन्मदिन की हार्दिक शुभकामनाएँ, @{name}!\n\nपूरा MCC परिवार आपको खुशियों, प्यार, सफलता और स्वादिष्ट खाने से भरे जन्मदिन की शुभकामनाएँ देता है! ❤️\n\nशुभकामनाओं सहित,\nटीम MCC\nMAHIYA CAFE & CANTEEN\nघर से दूर, घर का खाना ☕",
+      "🥳 आज @{name} का जन्मदिन है!\n\nभगवान करे आपका हर दिन मीठा और हर पल खुशियों से भरा हो। 🍰\n\nप्यार सहित,\nटीम MCC — घर से दूर, घर का खाना ☕"
+    ]
+  }
+};
+const hashStr = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const wish = (kind, c, year) => {
+  const list = WISHES[kind][c.lang === "hi" ? "hi" : "en"];
+  return list[(hashStr(c.phone || c.name) + year) % list.length].replace(/\{first\}/g, c.name.split(/\s+/)[0]).replace(/\{name\}/g, c.name);
+};
+
+const DEMO = { permission: true, found: true, items: [
+  { name: "Asha Verma", phone: "+917042175382", lang: "en", wa: true, group: true, date: "2026-12-01", days: 0 },
+  { name: "Ravi Kumar", phone: "+919876543210", lang: "hi", wa: true, group: false, date: "2026-12-01", days: 0 },
+  { name: "Neha Singh", phone: "+919811122233", lang: "en", wa: true, group: true, date: "2026-12-02", days: 1 },
+  { name: "Imran Khan", phone: "+919899988877", lang: "hi", wa: false, group: true, date: "2026-12-09", days: 8 },
+  { name: "Pooja Sharma", phone: "+919812345678", lang: "en", wa: true, group: true, date: "2027-02-14", days: 75 },
+]};
+
+let data = { permission: false, found: false, items: [] };
+const waPkg = () => store.get("waPkg", A && !A.installed("com.whatsapp.w4b") ? "com.whatsapp" : "com.whatsapp.w4b");
+
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); }
+function load() {
+  try { data = A ? JSON.parse(A.birthdays(366)) : DEMO; } catch { data = { permission: false, found: false, items: [] }; }
+}
+const fmtDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return d + " " + MONTHS[m - 1]; };
+const whenText = (c) => c.days === 0 ? "Aaj 🎂" : c.days === 1 ? "Kal" : fmtDate(c.date) + " · " + c.days + " din";
+
+function renderHero(today) {
+  const now = new Date();
+  $("heroBig").textContent = today.length ? `Aaj ${today.length} birthday${today.length > 1 ? "s" : ""} 🎉` : "Aaj koi birthday nahi";
+  $("heroSub").textContent = now.toLocaleDateString("hi-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
+}
+
+function renderToday() {
+  const items = data.items || [];
+  const today = items.filter((c) => c.days === 0);
+  const tomorrow = items.filter((c) => c.days === 1);
+  const year = new Date().getFullYear();
+  renderHero(today);
+
+  let notice = "";
+  if (!data.permission) notice = `<div class="card"><h2>👋 Shuru karein</h2><p class="muted">Birthdays dikhane ke liye app ko calendar dekhne ki permission chahiye.</p><div class="row"><button class="b-gold" data-act="perm">Permission do</button></div></div>`;
+  else if (!data.found) notice = `<div class="card"><h2>⚙️ Ek baar ka setup baaki hai</h2><p class="muted">“MCC Customer Birthdays” calendar abhi phone par nahi mila. Setup tab mein Google setup kar lijiye (5 minute).</p><div class="row"><button class="b-gold" data-act="go-setup">Setup kholo</button></div></div>`;
+  $("setupNotice").innerHTML = notice;
+
+  $("todayList").innerHTML = today.length ? today.map((c, i) => `
+    <div class="card">
+      <div class="bday"><div><h3>${esc(c.name)}</h3><div class="muted">${c.lang === "hi" ? "हिंदी में wish" : "English wish"}</div></div><div class="cake">🎂</div></div>
+      <div class="row">
+        ${c.wa && c.phone ? `<button class="b-wa" data-act="wa" data-i="${i}">💬 Wish bhejo</button>` : ""}
+        ${c.group ? `<button class="b-forest" data-act="group" data-i="${i}">👥 Group mein</button>` : ""}
+      </div>
+      ${!c.wa && !c.group ? `<p class="tip">Is customer ne WhatsApp message ki permission nahi di — café mein milein to wish kar dijiye 🙂</p>` : ""}
+      ${c.group ? `<p class="tip">Group mein message paste hone ke baad “@${esc(c.name)}” hatakar <b>@</b> type karke naam chuniye — tab asli tag banega.</p>` : ""}
+      <details><summary>Message dekhein</summary><pre>${esc(wish(c.wa ? "private" : "group", c, year))}</pre></details>
+    </div>`).join("")
+    : (data.found ? `<div class="card empty"><div class="cake">🍰</div><p class="muted">Aaj koi birthday nahi hai. Kal milte hain!</p></div>` : "");
+  todayItems = today;
+
+  $("tomorrowCard").innerHTML = tomorrow.length ? `<div class="card"><h2>⏰ Kal</h2><p class="muted">${tomorrow.map((c) => esc(c.name)).join(", ")}</p></div>` : "";
+  const link = store.get("formLink", "");
+  $("formLinkText").textContent = link ? "Link: " + link : "Pehle Setup tab mein form ka link save karein.";
+}
+let todayItems = [];
+
+function uniqueCustomers() {
+  const seen = new Map();
+  for (const c of data.items || []) if (!seen.has(c.name + c.phone)) seen.set(c.name + c.phone, c);
+  return [...seen.values()];
+}
+function renderUpcoming() {
+  const up = (data.items || []).filter((c) => c.days <= 30);
+  $("upcomingList").innerHTML = up.length ? up.map((c) => `<div class="item"><b>${esc(c.name)}</b><span class="when">${esc(whenText(c))}</span></div>`).join("") : `<p class="muted">Agle 30 din mein koi birthday nahi.</p>`;
+}
+function renderCustomers() {
+  const q = $("search").value.trim().toLowerCase();
+  const all = uniqueCustomers().sort((a, b) => a.name.localeCompare(b.name));
+  const list = q ? all.filter((c) => c.name.toLowerCase().includes(q) || (c.phone || "").includes(q.replace(/\D/g, "") || "~")) : all;
+  $("custCount").textContent = all.length;
+  $("custList").innerHTML = list.length ? list.map((c) => `<div class="item"><div><b>${esc(c.name)}</b><div class="muted">${esc(c.phone ? c.phone.replace(/^\+91(\d{5})(\d{5})$/, "+91 $1 $2") : "")}</div></div><span class="when">🎂 ${esc(fmtDate(c.date))}</span></div>`).join("") : `<p class="muted">Koi customer nahi mila.</p>`;
+}
+function renderSetup() {
+  const st = [];
+  st.push(data.permission ? `<div class="status ok">✓ Calendar permission mil gayi</div>` : `<div class="status bad">✗ Calendar permission nahi hai</div>`);
+  st.push(data.found ? `<div class="status ok">✓ “MCC Customer Birthdays” calendar mil gaya (${uniqueCustomers().length} customers)</div>` : `<div class="status warn">• Calendar abhi nahi mila — Google setup karein</div>`);
+  st.push(store.get("formLink", "") ? `<div class="status ok">✓ Form link save hai</div>` : `<div class="status warn">• Form link save nahi hai</div>`);
+  $("statusBox").innerHTML = st.join("");
+  $("askPerm").classList.toggle("hidden", !!data.permission);
+  $("formLink").value = store.get("formLink", "");
+  $("waPkg").value = waPkg();
+  if (!$("hour").options.length) for (let h = 6; h <= 12; h++) $("hour").add(new Option(`${h}:00 ${h < 12 ? "AM" : "PM"}`, h));
+  $("hour").value = A ? A.getHour() : 9;
+  $("ver").textContent = A ? "App version " + A.version() : "Preview mode";
+}
+
+function refresh() { load(); renderToday(); renderUpcoming(); renderCustomers(); renderSetup(); }
+window.refresh = refresh;
+
+function showTab(t) {
+  for (const s of ["today", "upcoming", "customers", "setup"]) $("tab-" + s).classList.toggle("hidden", s !== t);
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
+  window.scrollTo(0, 0);
+}
+
+document.querySelector("nav").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showTab(b.dataset.tab); });
+document.body.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const c = todayItems[Number(b.dataset.i)], year = new Date().getFullYear();
+  switch (b.dataset.act) {
+    case "perm": A ? A.askPermissions() : toast("Phone par permission maangi jayegi"); break;
+    case "go-setup": showTab("setup"); break;
+    case "wa": {
+      const url = "https://wa.me/" + c.phone.replace(/\D/g, "") + "?text=" + encodeURIComponent(wish("private", c, year));
+      A ? A.open(url, waPkg()) : toast("WhatsApp khulega: " + c.name); break;
+    }
+    case "group": {
+      const text = wish("group", c, year);
+      if (A) { A.copy(text); A.share(text, waPkg()); toast("MCC group chuniye aur send karein"); } else toast("WhatsApp share khulega"); break;
+    }
+  }
+});
+$("search").addEventListener("input", renderCustomers);
+$("shareForm").addEventListener("click", () => {
+  const link = store.get("formLink", "");
+  if (!link) { showTab("setup"); toast("Pehle form ka link save karein"); return; }
+  const text = "🎂 *MCC Birthday Club* — MAHIYA CAFE & CANTEEN\n\nApna birthday register kijiye, hum aapke din ko aur bhi khaas banayenge! 🎉\n👉 " + link + "\n\nघर से दूर, घर का खाना ☕";
+  A ? A.share(text, waPkg()) : toast("Share khulega");
+});
+$("copyCode").addEventListener("click", () => {
+  if (!A) return toast("Code copy hoga");
+  const code = A.asset("Code.gs");
+  if (!code) return toast("Code nahi mila");
+  A.copy(code); toast("✓ Code copy ho gaya — ab Google Script kholo");
+});
+$("openScript").addEventListener("click", () => A ? A.open("https://script.new", "") : toast("script.new khulega"));
+$("askPerm").addEventListener("click", () => A && A.askPermissions());
+$("saveLink").addEventListener("click", () => {
+  const v = $("formLink").value.trim();
+  if (!/^https:\/\/(forms\.gle|docs\.google\.com\/forms)\//.test(v)) return toast("Ye Google Form ka link nahi lag raha");
+  store.set("formLink", v); toast("✓ Link save ho gaya"); refresh();
+});
+$("waPkg").addEventListener("change", (e) => { store.set("waPkg", e.target.value); toast("✓ Save ho gaya"); });
+$("hour").addEventListener("change", (e) => { A && A.setHour(Number(e.target.value)); toast("✓ Roz " + e.target.selectedOptions[0].text + " notification aayega"); });
+$("testNotif").addEventListener("click", () => { if (A) { A.askPermissions(); A.testNotification(); } toast("Notification bheja"); });
+
+refresh();
+if (A && !data.permission) A.askPermissions();
+}
+</script>
+</body>
+</html>
